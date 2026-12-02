@@ -1,0 +1,52 @@
+{
+  "name": "assistente-juridico",
+  "version": "1.0.0",
+  "description": "assistente-juridico-electron",
+  "author": "Maikon",
+  "private": true,
+  "main": "electron/main.cjs",
+  "portaDoPrograma": 7868,
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.maikonadvogadomgalt.assistentejuridicoelectron.pc",
+    "productName": "assistente-juridico-electron",
+    "executableName": "assistente-juridico-electron",
+    "directories": {
+      "output": "release"
+    },
+    "asar": false,
+    "files": [
+      "**/*",
+      "!android/**",
+      "!.github/**",
+      "!release/**",
+      "!exe/**",
+      "!node_modules/.cache/**",
+      "!*.zip",
+      "!.sk/**",
+      "!apk.config.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "icons/icon-512.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "assistente-juridico-electron",
+      "artifactName": "assistente-juridico-electron-Instalar.exe"
+    },
+    "portable": {
+      "artifactName": "assistente-juridico-electron-sem-instalar.exe"
+    }
+  },
+  "dependencies": {}
+}
